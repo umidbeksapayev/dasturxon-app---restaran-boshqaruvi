@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0c100e;
+  --color-paper: #f4f6f5;
+  --color-line: #e6eae8;
+  --color-muted: #66716b;
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-400: #34d399;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --shadow-card: 0 1px 2px rgb(12 16 14 / .04), 0 8px 24px -12px rgb(12 16 14 / .08);
+  --shadow-lift: 0 2px 4px rgb(12 16 14 / .05), 0 18px 36px -16px rgb(12 16 14 / .18);
+  --animate-rise: rise .35s cubic-bezier(.2,.7,.2,1) both;
+  --animate-fade: fade .2s ease both;
+  --animate-slide: slide .28s cubic-bezier(.2,.8,.2,1) both;
+  @keyframes rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes slide { from { transform: translateX(100%) } to { transform: none } }
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+button, select, [role="button"] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+.tnum { font-variant-numeric: tabular-nums; }
+.field { width: 100%; border-radius: .75rem; border: 1px solid var(--color-line); background: #fff; padding: .625rem .875rem; font-size: .875rem; outline: none; transition: border-color .15s, box-shadow .15s; }
+.field:focus { border-color: var(--color-brand-600); box-shadow: 0 0 0 3px rgb(5 150 105 / .14); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
